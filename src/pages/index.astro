@@ -1,0 +1,60 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Directions from "../components/Directions.astro";
+import Cases from "../components/Cases.astro";
+import Comfort from "../components/Comfort.astro";
+import Team from "../components/Team.astro";
+import Consultation from "../components/Consultation.astro";
+import Prices from "../components/Prices.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import CallBar from "../components/CallBar.astro";
+import { clinic, doctors, founders } from "../data/clinic";
+
+// R-303: title ≤ 60 characters, description from concept §8.7, one H1.
+const title = "Естетика та імплантація | Aesthetic & Implant Dentistry";
+const description = "Aesthetic & Implant Dentistry з 2015 року: вініри, відбілювання, імплантація, дитяча стоматологія, лікування в медикаментозному сні. Південний бульвар, 24Б.";
+
+// R-308: Dentist + Physician structured data (no URL of the current site, no rating — no data).
+const clinicId = "#clinic";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Dentist", "MedicalClinic"],
+      "@id": clinicId,
+      name: clinic.name,
+      foundingDate: String(clinic.since),
+      address: { "@type": "PostalAddress", streetAddress: "Південний бульвар, 24Б", addressLocality: "Івано-Франківськ", addressCountry: "UA" },
+      telephone: clinic.phones.map((p) => p.href.replace("tel:", "")),
+      email: clinic.email.label,
+      openingHours: "Mo-Sa 09:00-19:00",
+      sameAs: [clinic.instagram, clinic.facebook],
+      medicalSpecialty: ["Dentistry"],
+    },
+    ...[...founders, ...doctors].map((d) => ({
+      "@type": "Physician",
+      name: d.name,
+      description: d.role,
+      memberOf: { "@id": clinicId },
+      address: { "@type": "PostalAddress", streetAddress: "Південний бульвар, 24Б", addressLocality: "Івано-Франківськ", addressCountry: "UA" },
+    })),
+  ],
+};
+---
+<Base lang="uk" title={title} description={description} seoRec="R-303">
+  <script slot="head" type="application/ld+json" data-rec="R-308,S-R006" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+  <Hero />
+  <Directions />
+  <Cases />
+  <Comfort />
+  <Team />
+  <Consultation />
+  <Prices />
+  <Contacts />
+  <Footer slot="footer" />
+  <CallBar slot="footer" />
+</Base>

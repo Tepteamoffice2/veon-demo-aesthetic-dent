@@ -1,0 +1,14 @@
+---
+// Original clinic logo (logo-gold.svg from the client's site, K-001), recoloured via currentColor: navy on light, gold on dark.
+import logo from "../assets/brand/logo.svg?raw";
+interface Props { tone?: "navy" | "gold"; withName?: boolean }
+const { tone = "navy" } = Astro.props;
+---
+<span class:list={["mono", `mono--${tone}`]} set:html={logo} />
+
+<style>
+  .mono { display: inline-flex; align-items: center; color: var(--color-text); line-height: 0; }
+  .mono--gold { color: var(--color-accent); }
+  .mono :global(svg) { width: auto; height: 3.25rem; }
+  @media (max-width: 47.99rem) { .mono :global(svg) { height: 2.75rem; } }
+</style>

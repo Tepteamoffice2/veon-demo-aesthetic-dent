@@ -1,0 +1,43 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { clinic, prices, NOTE_FUTURE } from "../data/clinic";
+const [phone] = clinic.phones;
+---
+<section id="prices" class="section prices" data-rec="R-105,G-R007" aria-labelledby="prices-title">
+  <div class="container">
+    <div class="prices__head">
+      <h2 id="prices-title">Скільки коштує: орієнтири з прайсу клініки</h2>
+    </div>
+    <ul class="prices__list">
+      {prices.map((p, i) => (
+        <li data-reveal style={`--reveal-delay:${i * 120}ms`}>
+          <p class="prices__amount">{p.amount}<span> грн</span></p>
+          <p class="prices__name">{p.name}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="prices__note">Вартість залежить від особливостей пацієнта і клінічної ситуації, точну суму лікар називає на консультації.</p>
+    <div class="prices__act">
+      <a class="link prices__call" href={phone.href}>Уточнити вартість<span class="prices__num">: {phone.label}</span></a>
+      <FutureLink note={NOTE_FUTURE}>Повний прайс</FutureLink>
+    </div>
+  </div>
+</section>
+
+<style>
+  .prices__head { margin-bottom: var(--s-7); }
+  .prices__head h2 { max-width: 24ch; }
+  .prices__list { display: grid; gap: var(--s-6); }
+  .prices__list li { display: grid; gap: var(--s-2); padding-top: var(--s-5); border-top: 1px solid var(--color-border); }
+  .prices__amount { font: 300 var(--fs-price)/1 var(--font-body); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; white-space: nowrap; }
+  .prices__amount span { font-size: 0.4em; letter-spacing: 0; }
+  .prices__name { font-size: var(--fs-body); }
+  .prices__note { margin-top: var(--s-6); font-size: var(--fs-body); font-weight: 500; max-width: 48ch; }
+  .prices__call { white-space: nowrap; }
+  @media (max-width: 359px) { .prices__num { display: none; } }
+  .prices__act { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-6); margin-top: var(--s-6); }
+
+  @media (min-width: 900px) {
+    .prices__list { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gutter); }
+  }
+</style>

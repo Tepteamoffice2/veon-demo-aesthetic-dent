@@ -1,0 +1,46 @@
+---
+import PhoneIcon from "./PhoneIcon.astro";
+import { clinic, reviews } from "../data/clinic";
+const [phone] = clinic.phones;
+const quotes = [reviews.chernova, reviews.liush];
+---
+<section id="comfort" class="section comfort" data-rec="R-104" aria-labelledby="comfort-title">
+  <div class="container comfort__grid">
+    <h2 id="comfort-title" class="comfort__title" data-reveal>Лікування в медикаментозному сні: для дорослих і дітей</h2>
+
+    <div class="comfort__text">
+      <p>У команді клініки є анестезіолог <a class="link link--inline" href="#team">Іван Кривенко</a>. Дітей лікують дитячі стоматологи <a class="link link--inline" href="#team">Марія Теремко</a> і <a class="link link--inline" href="#team">Юлія Трубнікова</a>.</p>
+      <p class="muted">Знеболення, а під час прийому можна дивитися фільм або слухати музику.</p>
+      <div class="comfort__act">
+        <a class="btn" href={phone.href}><PhoneIcon />Подзвонити</a>
+        <p class="muted small">{clinic.hours}</p>
+      </div>
+    </div>
+
+    <div class="comfort__quotes" data-rec="R-110">
+      {quotes.map((q) => (
+        <blockquote class="quote">
+          <p>«{q.text}»</p>
+          <footer>{q.author}, відгук з Google</footer>
+        </blockquote>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .comfort__grid { display: grid; gap: var(--s-7); grid-template-columns: minmax(0, 1fr); }
+  .comfort__title { font-size: var(--fs-h2); }
+  .comfort__text { display: grid; gap: var(--s-5); align-content: start; }
+  .comfort__text p:first-child { font: 350 var(--fs-h3)/1.35 var(--font-display); }
+  .comfort__quotes { display: grid; gap: var(--s-6); }
+  .comfort__act { display: grid; gap: var(--s-3); justify-items: start; margin-top: var(--s-3); }
+
+  @media (min-width: 900px) {
+    .comfort__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); row-gap: var(--s-8); }
+    .comfort__title { grid-column: 1 / -1; font-size: min(clamp(3rem, 1.6rem + 3vw, 4.5rem), 5.2vw); max-width: none; }
+    .comfort__text { grid-column: 1 / span 5; }
+    .comfort__quotes { grid-column: 7 / -1; }
+    .comfort__act { grid-auto-flow: column; justify-content: start; align-items: center; column-gap: var(--s-5); }
+  }
+</style>

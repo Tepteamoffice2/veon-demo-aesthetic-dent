@@ -1,0 +1,62 @@
+---
+import FutureLink from "./FutureLink.astro";
+import { directions, NOTE_FUTURE } from "../data/clinic";
+---
+<section id="directions" class="section dir" data-rec="R-103" aria-labelledby="dir-title">
+  <div class="container">
+    <div class="dir__head">
+      <h2 id="dir-title">Шість напрямів: від вінірів та імплантів до лікування дітей уві сні</h2>
+      <p class="muted">Естетика, хірургія, терапія, дитяче лікування, медикаментозний сон і ортодонтія в одній клініці на Південному бульварі з 2015 року.</p>
+    </div>
+    <ol class="dir__list">
+      {directions.map((d) => (
+        <li class="dir__row">
+          <a class="dir__main" href={d.to}>
+            <h3 class="dir__name">{d.name}</h3>
+            <span class="dir__line" aria-hidden="true"></span>
+          </a>
+          <div class="dir__meta">
+            <p>{d.fact}</p>
+            <p class="dir__links">
+              <a class="link" href={d.to}>{d.toLabel}</a>
+              <FutureLink note={NOTE_FUTURE} class="small">Сторінка напряму</FutureLink>
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .dir__head { display: grid; gap: var(--s-4); margin-bottom: var(--s-7); }
+  .dir__head h2 { max-width: 20ch; }
+  .dir__head p { max-width: 52ch; }
+  .dir__list { border-top: 1px solid var(--color-border); }
+  .dir__row { display: grid; gap: var(--s-3); padding-block: var(--s-5); border-bottom: 1px solid var(--color-border); }
+  .dir__main { position: relative; display: block; text-decoration: none; padding-bottom: var(--s-2); }
+  .dir__name { font-size: var(--fs-index); font-weight: 350; line-height: 1.15; transition: transform var(--dur-line) var(--ease-out); }
+  .dir__line { position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; background: var(--color-text); transform: scaleX(0); transform-origin: left; transition: transform var(--dur-line) var(--ease-out); }
+  .dir__main:hover .dir__name, .dir__main:focus-visible .dir__name { transform: translateX(4px); }
+  .dir__main:hover .dir__line, .dir__main:focus-visible .dir__line, .dir__main:active .dir__line { transform: scaleX(1); }
+  .dir__meta { display: grid; gap: var(--s-2); color: var(--color-muted); }
+  .dir__meta p:first-child { max-width: 46ch; }
+  .dir__links { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--s-5); color: var(--color-text); }
+
+  @media (min-width: 900px) {
+    .dir__head { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: end; }
+    .dir__head h2 { grid-column: 1 / span 7; }
+    .dir__head p { grid-column: 9 / -1; }
+    .dir__row { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: center; padding-block: var(--s-6); }
+    .dir__main { grid-column: 1 / span 7; }
+    .dir__meta { grid-column: 8 / -1; }
+  }
+  @media (hover: none) {
+    .dir__main:hover .dir__name { transform: none; }
+    .dir__main:hover .dir__line { transform: scaleX(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dir__main:hover .dir__name, .dir__main:focus-visible .dir__name { transform: none; }
+    .dir__line { transition: none; }
+  }
+</style>

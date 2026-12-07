@@ -1,0 +1,70 @@
+/* Hallmark · shape: custom, portrait-led index (hero triptych, directions index, cases gallery, statement, portraits, dark consult, figures, address) · genre: editorial · theme: custom · job: book · idea: "Клініку видно в обличчях: сторінка зібрана з власних студійних портретів клініки, фон сторінки продовжує фон кадру, без рамок" · vibe: "тиха порцеляна, темна кімната, золото монограми"
+ * paper: #F3F6FA · accent: #D4BC7A · display: Piazzolla · body: Onest · hero: dark room, two-line roman H1 full width, triptych of patient portraits dissolving into the dark at left, phone, call button, hours and address column at right · nav: sticky light bar, monogram left, six anchors, EN future link, phone number and call button right (chosen: scenario C3 needs the number on every screen) · footer: navy, gold monogram, future-pages column and phones-address column, legal line · imagery: client photos · signature: faces without frames, patients emerge from the dark room, six doctors stand on the light page as if photographed on it
+ * axes: porcelain/Piazzolla/gold · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: H, the hero could read as a portfolio strip; the call column with the number, hours and address sits level with the portraits so the job (book by phone) reads before the faces */
+/* Hallmark · waive 42 · nav: monogram, anchors, phone + call · the book job and scenario C3 require the number and call in the header (ux/demo-home.md §6, R-102) */
+/* Hallmark · waive 39b · buttons 56px at 900px and up, 52px on phones · concept §5 and §8.13 fix the button height at 56/52, the approved concept outranks the default */
+/* Hallmark · F4 answered · one button recipe, two inks by surface: navy on light, gold on dark, as concept §5 and §8.13 fix; never two filled buttons side by side */
+/* Client design tokens: from design/concept.md (veon-concept: colors, fonts) — §8.3 palette, §8.4 type, §8.5 grid, §8.8 motion.
+   Breakpoints (media queries cannot read custom properties): 640px, 900px, 1180px. */
+:root {
+  /* palette */
+  --color-bg: #F3F6FA;          /* порцеляна — основная бумага */
+  --color-surface: #E5ECF6;     /* світла кімната — фон портретов врачей */
+  --color-dark: #0C0C14;        /* темна кімната — фон портретов пациентов */
+  --color-text: #060638;        /* бренд-синий: текст на светлом, синие кнопки, consultation, footer */
+  --color-primary: #060638;
+  --color-primary-hover: #1A1A5C;
+  --color-accent: #D4BC7A;      /* золото монограммы — только на тёмном */
+  --color-accent-hover: #E2CF98;
+  --color-accent-ink: #0C0C14;  /* text on gold */
+  --color-muted: #4A4F6E;       /* вторичный текст на светлом */
+  --color-muted-dark: #A9ABC8;  /* вторичный текст на тёмном */
+  --color-on-dark: #F3F6FA;     /* текст на тёмном */
+  --color-border: #C9D2E3;      /* волосяные линии */
+  --color-border-dark: #2A2A44;
+
+  /* type */
+  --font-display: "Piazzolla", Georgia, "Times New Roman", serif;
+  --font-body: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-h1: clamp(2.5rem, 1.35rem + 4.6vw, 5.25rem);   /* 40 → 84 */
+  --fs-h2: clamp(2.125rem, 1.6rem + 2.2vw, 3.5rem);   /* 34 → 56 */
+  --fs-h3: clamp(1.5rem, 1.3rem + .8vw, 1.875rem);    /* 24 → 30 */
+  --fs-index: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem); /* directions 28 → 40 */
+  --fs-body: clamp(1.0625rem, 1rem + .2vw, 1.125rem); /* 17 → 18 */
+  --fs-small: clamp(.875rem, .84rem + .15vw, .9375rem); /* 14 → 15 */
+  --fs-price: clamp(2.75rem, 2rem + 2.6vw, 4rem);     /* 44 → 64 */
+  --fs-phone: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
+  --lh-tight: 1.04;
+  --lh-head: 1.1;
+  --lh-body: 1.6;
+  --measure: 64ch;
+
+  /* grid and rhythm */
+  --container: 1360px;
+  --gutter: 24px;
+  --space: clamp(20px, 4.4vw, 64px); /* page side margins 20 → 64 */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px; --s-11: 160px;
+  --section-y: clamp(72px, 6vw + 40px, 144px);
+  --section-y-switch: clamp(72px, 3vw + 52px, 96px);
+
+  /* shape */
+  --radius: 2px;
+  --btn-h: 52px;
+  --header-h: 64px;
+  --callbar-h: 64px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+  --dur-develop: 900ms;
+  --dur-press: 120ms;
+  --dur-line: 250ms;
+  --reveal-shift: 16px;
+}
+@media (max-width: 899px) {
+  :root { --dur: 400ms; --dur-develop: 600ms; --reveal-shift: 12px; }
+}
+@media (min-width: 900px) {
+  :root { --btn-h: 56px; --header-h: 76px; }
+}

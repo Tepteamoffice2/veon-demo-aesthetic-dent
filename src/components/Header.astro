@@ -1,0 +1,93 @@
+---
+import FutureLink from "./FutureLink.astro";
+import Monogram from "./Monogram.astro";
+import PhoneIcon from "./PhoneIcon.astro";
+import { clinic, nav, NOTE_FUTURE } from "../data/clinic";
+const [phone, phone2] = clinic.phones;
+---
+<header class="header" data-rec="R-102">
+  <div class="container header__row">
+    <a class="header__logo" href="#top" aria-label="Aesthetic & Implant Dentistry, на початок сторінки">
+      <Monogram />
+    </a>
+
+    <nav class="header__nav" aria-label="Розділи сторінки">
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="header__end">
+      <FutureLink note={NOTE_FUTURE} class="header__lang">EN</FutureLink>
+      <a class="header__phone" href={phone.href}>{phone.label}</a>
+      <a class="btn header__call" href={phone.href}>Подзвонити</a>
+      <a class="header__icon" href={phone.href} aria-label={`Подзвонити ${phone.label}`}><PhoneIcon /></a>
+      <button class="header__menu" type="button" popovertarget="site-menu" aria-controls="site-menu">Меню</button>
+    </div>
+  </div>
+
+  <div id="site-menu" class="menu" popover aria-label="Меню">
+    <div class="menu__top container">
+      <Monogram />
+      <button class="header__menu" type="button" popovertarget="site-menu" popovertargetaction="hide">Закрити</button>
+    </div>
+    <nav class="container menu__nav" aria-label="Розділи сторінки">
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        <li><a href="#consultation">Консультація</a></li>
+      </ul>
+    </nav>
+    <div class="container menu__contacts">
+      <a class="btn" href={phone.href}><PhoneIcon />Подзвонити<span class="btn__num">{phone.label}</span></a>
+      <a class="link" href={phone2.href}>{phone2.label}</a>
+      <a class="link" href={clinic.email.href}>{clinic.email.label}</a>
+      <p class="muted small">{clinic.hours}</p>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header { position: sticky; top: 0; z-index: 50; background: var(--color-bg); border-bottom: 1px solid var(--color-border); }
+  .header__row { display: flex; align-items: center; gap: var(--s-5); min-height: var(--header-h); }
+  .header__logo { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; margin-right: auto; }
+  .header__nav { display: none; }
+  .header__nav ul { display: flex; gap: var(--s-1); }
+  .header__nav a, .menu__nav a { text-decoration: none; }
+  .header__nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: var(--s-2); font-size: var(--fs-small); font-weight: 500; position: relative; }
+  .header__nav a::after { content: ""; position: absolute; left: var(--s-2); right: var(--s-2); bottom: 8px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform var(--dur-line) var(--ease-out); }
+  .header__nav a:hover::after, .header__nav a:focus-visible::after { transform: scaleX(1); }
+  .header__end { display: flex; align-items: center; gap: var(--s-3); }
+  .header__lang { font-size: var(--fs-small); font-weight: 500; padding-inline: var(--s-2); }
+  .header__phone { display: none; font-weight: 500; text-decoration: none; white-space: nowrap; min-height: 44px; align-items: center; font-variant-numeric: tabular-nums; }
+  .header__phone:hover { text-decoration: underline; text-underline-offset: .22em; }
+  .header__call { display: none; min-height: 48px; padding-inline: var(--s-5); }
+  .header__icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: var(--radius); background: var(--color-primary); color: var(--color-on-dark); }
+  .header__icon :global(svg) { width: 20px; height: 20px; }
+  .header__menu { min-height: 44px; padding: 0 var(--s-3); font: 500 var(--fs-small)/1 var(--font-body); color: var(--color-text); background: transparent; border: 1px solid var(--color-text); border-radius: var(--radius); cursor: pointer; }
+  .header__menu:hover { background: var(--color-surface); }
+
+  @media (min-width: 640px) {
+    .header__call { display: inline-flex; }
+    .header__icon { display: none; }
+  }
+  @media (min-width: 900px) {
+    .header__phone { display: inline-flex; }
+  }
+  @media (min-width: 1180px) {
+    .header__nav { display: block; }
+    .header__menu { display: none; }
+    .header__row { gap: var(--s-4); }
+  }
+  @media (max-width: 379px) {
+    .header__logo :global(.mono__name) { display: none; }
+  }
+
+  /* Full-screen menu (popover, top layer). */
+  .menu { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0 0 var(--s-6); border: 0; background: var(--color-bg); color: var(--color-text); overflow-y: auto; }
+  .menu:popover-open { display: flex; flex-direction: column; gap: var(--s-6); }
+  .menu__top { display: flex; align-items: center; justify-content: space-between; min-height: var(--header-h); border-bottom: 1px solid var(--color-border); }
+  .menu__nav ul { display: grid; }
+  .menu__nav a { display: flex; align-items: center; min-height: 56px; font: 350 var(--fs-h3)/1.2 var(--font-display); border-bottom: 1px solid var(--color-border); }
+  .menu__contacts { display: grid; gap: var(--s-2); justify-items: start; margin-top: auto; }
+  .menu__contacts .btn { width: 100%; }
+</style>

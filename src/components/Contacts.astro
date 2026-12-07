@@ -1,0 +1,56 @@
+---
+import Photo from "./Photo.astro";
+import PhoneIcon from "./PhoneIcon.astro";
+import { clinic, photos } from "../data/clinic";
+const [phone] = clinic.phones;
+---
+<section id="contacts" class="section on-surface contacts" aria-labelledby="contacts-title">
+  <div class="container contacts__grid">
+    <div class="contacts__img">
+      <Photo src={photos.reception} alt="Ресепшн клініки Aesthetic & Implant Dentistry" widths={[480, 800, 1280]} sizes="(min-width: 900px) 55vw, 92vw" />
+    </div>
+    <div class="contacts__body">
+      <h2 id="contacts-title">Південний бульвар, 24Б, центр Івано-Франківська</h2>
+      <ul class="contacts__phones">
+        {clinic.phones.map((p) => <li><a href={p.href}>{p.label}</a></li>)}
+      </ul>
+      <dl class="contacts__hours">
+        {clinic.hoursRows.map((r) => (<div><dt>{r.days}</dt><dd>{r.time}</dd></div>))}
+      </dl>
+      <div class="contacts__links">
+        <a class="link" href={clinic.mapHref} target="_blank" rel="noopener">Маршрут у Google Maps</a>
+        <a class="link" href={clinic.email.href}>{clinic.email.label}</a>
+        <p class="contacts__social" data-rec="S-R006">
+          <a class="link" href={clinic.instagram} target="_blank" rel="noopener">Instagram</a>
+          <a class="link" href={clinic.facebook} target="_blank" rel="noopener">Facebook</a>
+        </p>
+      </div>
+      <a class="btn contacts__btn" href={phone.href}><PhoneIcon />Подзвонити</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contacts { padding-block: var(--section-y-switch) var(--section-y); }
+  .contacts__grid { display: grid; gap: var(--s-7); grid-template-columns: minmax(0, 1fr); }
+  .contacts__img { aspect-ratio: 4 / 3; overflow: hidden; }
+  .contacts__body { display: grid; gap: var(--s-6); align-content: start; }
+  .contacts__body h2 { max-width: 16ch; }
+  .contacts__phones { display: grid; gap: var(--s-1); }
+  .contacts__phones a { display: inline-flex; min-height: 44px; align-items: center; font: 300 clamp(1.625rem, 0.5rem + 1.7vw, 2.75rem)/1.15 var(--font-body); font-variant-numeric: tabular-nums; text-decoration: none; white-space: nowrap; }
+  .contacts__phones a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+  .contacts__hours { display: grid; gap: var(--s-1); margin: 0; }
+  .contacts__hours div { display: flex; gap: var(--s-4); }
+  .contacts__hours dt { min-width: 4.5em; color: var(--color-muted); }
+  .contacts__hours dd { margin: 0; font-weight: 500; }
+  .contacts__links { display: grid; justify-items: start; }
+  .contacts__social { display: flex; gap: var(--s-5); }
+  .contacts__btn { justify-self: start; }
+
+  @media (min-width: 900px) {
+    .contacts__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); align-items: start; }
+    .contacts__img { grid-column: 1 / span 7; aspect-ratio: 1280 / 908; }
+    .contacts__body { grid-column: 8 / -1; }
+    .contacts__body h2 { font-size: max(2.5rem, min(var(--fs-h2), 4vw)); }
+  }
+</style>

@@ -1,0 +1,29 @@
+---
+// Mobile bottom call bar (R-102): space is reserved under it, it never covers content; slides in after the first screen.
+import PhoneIcon from "./PhoneIcon.astro";
+import { clinic } from "../data/clinic";
+const [phone] = clinic.phones;
+---
+<div id="callbar" class="callbar" data-rec="R-102,G-R006">
+  <a class="callbar__call" href={phone.href}><PhoneIcon />Подзвонити</a>
+  <a class="callbar__map" href={clinic.mapHref} target="_blank" rel="noopener">Маршрут</a>
+</div>
+
+<style>
+  .callbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: grid; grid-template-columns: 2fr 1fr; gap: var(--s-2); padding: var(--s-2) var(--space) calc(var(--s-2) + env(safe-area-inset-bottom)); background: var(--color-bg); border-top: 1px solid var(--color-border); transition: transform 300ms var(--ease-out); }
+  .callbar.is-hidden { transform: translateY(100%); }
+  .callbar a { display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2); min-height: 48px; border-radius: var(--radius); font: 500 var(--fs-body)/1 var(--font-body); text-decoration: none; transition: background-color 160ms var(--ease-out), transform var(--dur-press) var(--ease-out); }
+  .callbar a:active { transform: scale(.98); }
+  .callbar__call { background: var(--color-primary); color: var(--color-on-dark); }
+  .callbar__call:hover { background: var(--color-primary-hover); }
+  .callbar__call :global(svg) { width: 20px; height: 20px; }
+  .callbar__map { border: 1px solid var(--color-text); color: var(--color-text); }
+  .callbar__map:hover { background: var(--color-surface); }
+  @media (min-width: 900px) {
+    .callbar { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .callbar { transition: none; }
+    .callbar a:active { transform: none; }
+  }
+</style>
